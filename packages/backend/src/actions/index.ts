@@ -83,14 +83,14 @@ export function executeCommand(
       }
 
       const text = `${getTimestamp()} ${line}`;
-      buffer.forward(text);
+      buffer.forward(`${text}\n`);
       broadcast('message', text);
     };
 
     return {
       write(data: Buffer) {
         pending += data.toString();
-        const lines = pending.split(/\r?\n/);
+        const lines = pending.split(/[\r\n]/);
         pending = lines.pop() ?? '';
 
         lines.forEach((line) => emitLine(line));
@@ -119,7 +119,7 @@ export function executeCommand(
     state.child = undefined;
     const message = `child process exited with code ${code}`;
     const text = `${getTimestamp()} ${message}`;
-    buffer.forward(text);
+    buffer.forward(`${text}\n`);
     broadcast('message', text);
   });
 
@@ -129,7 +129,7 @@ export function executeCommand(
     state.child = undefined;
     const message = `Error spawning snapraid process: ${error.message}`;
     const text = `${getTimestamp()} ${message}`;
-    buffer.forward(text);
+    buffer.forward(`${text}\n`);
     broadcast('message', text);
   });
 
